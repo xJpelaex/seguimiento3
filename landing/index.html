@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris ID3 Project</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <p class="eyebrow">ML Project Builder</p>
+      <h1>Iris ID3</h1>
+      <p class="sidebar-copy">Clasificación multiclase explicable con documentación, app interactiva y trazabilidad CRISP-ML.</p>
+    </div>
+    <nav>
+      <a href="#overview">Resumen</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#model">Modelo</a>
+      <a href="#results">Resultados</a>
+      <a href="#crispml">CRISP-ML</a>
+      <a href="#deploy">Despliegue</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <section id="overview" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Proyecto de Machine Learning</p>
+        <h2>De un Notebook a una solución profesional completa</h2>
+        <p>
+          El proyecto parte del Notebook <strong>Arbol_ID3_Estudiante_Iris_Completado.ipynb</strong> y reconstruye una experiencia integral:
+          memoria técnica, dashboard Streamlit, landing page y tutorial reproducible.
+        </p>
+        <div class="hero-metrics">
+          <article>
+            <span>Accuracy</span>
+            <strong>96.67%</strong>
+          </article>
+          <article>
+            <span>Macro F1</span>
+            <strong>0.96</strong>
+          </article>
+          <article>
+            <span>Clases</span>
+            <strong>3</strong>
+          </article>
+          <article>
+            <span>Variables</span>
+            <strong>4</strong>
+          </article>
+        </div>
+      </div>
+      <img src="../assets/metrics_hero.png" alt="Resumen visual del proyecto Iris ID3">
+    </section>
+
+    <section id="dataset" class="panel two-col">
+      <div>
+        <p class="eyebrow">Datos</p>
+        <h3>Dataset Iris</h3>
+        <p>El Notebook trabaja con el dataset Iris, un conjunto balanceado de 150 muestras con cuatro medidas morfológicas y tres especies objetivo.</p>
+        <ul>
+          <li>150 observaciones</li>
+          <li>50 muestras por clase</li>
+          <li>Variables: sépalo y pétalo, largo y ancho</li>
+          <li>Problema de clasificación multiclase</li>
+        </ul>
+      </div>
+      <div class="card-stack">
+        <article class="info-card">
+          <h4>Clases</h4>
+          <p>Iris-setosa, Iris-versicolor e Iris-virginica.</p>
+        </article>
+        <article class="info-card">
+          <h4>Partición</h4>
+          <p>Entrenamiento 80% y prueba 20% con <code>random_state=1</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="model" class="panel">
+      <p class="eyebrow">Modelado</p>
+      <h3>Árbol de decisión con entropía</h3>
+      <p>
+        El modelo implementa <code>DecisionTreeClassifier(criterion="entropy")</code>, siguiendo el criterio de ganancia de información característico de ID3.
+        La interpretación del Notebook demuestra que <strong>petalwidth</strong> es la variable más influyente.
+      </p>
+      <div class="rules-grid">
+        <article>
+          <span>Regla 1</span>
+          <h4>Setosa</h4>
+          <p>Si <code>petalwidth &lt;= 0.8</code>, la separación es completamente pura.</p>
+        </article>
+        <article>
+          <span>Regla 2</span>
+          <h4>Virginica</h4>
+          <p>Si <code>petalwidth &gt; 1.75</code>, la predicción dominante es Virginica.</p>
+        </article>
+        <article>
+          <span>Regla 3</span>
+          <h4>Versicolor</h4>
+          <p>Una longitud de pétalo menor o igual a <code>4.95</code> refina la zona intermedia.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" class="panel two-col">
+      <div>
+        <p class="eyebrow">Resultados</p>
+        <h3>Desempeño sólido y explicable</h3>
+        <p>La única fricción real aparece en la frontera entre Versicolor y Virginica. Aun así, el modelo mantiene una exactitud global de 96.67%.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Clase</th>
+              <th>Precisión</th>
+              <th>Recall</th>
+              <th>F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Iris-setosa</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
+            <tr><td>Iris-versicolor</td><td>1.00</td><td>0.92</td><td>0.96</td></tr>
+            <tr><td>Iris-virginica</td><td>0.86</td><td>1.00</td><td>0.92</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <img src="../assets/confusion_matrix.png" alt="Matriz de confusión del modelo">
+    </section>
+
+    <section id="crispml" class="panel">
+      <p class="eyebrow">Metodología</p>
+      <h3>CRISP-ML documentado de extremo a extremo</h3>
+      <img src="../assets/crisp_ml_flow.png" alt="Diagrama CRISP-ML del proyecto">
+      <div class="timeline">
+        <article><strong>Negocio</strong><p>Clasificar especies Iris con reglas comprensibles.</p></article>
+        <article><strong>Datos</strong><p>150 flores con 4 mediciones y 3 clases balanceadas.</p></article>
+        <article><strong>Preparación</strong><p>Separación X/y y partición reproducible de entrenamiento y prueba.</p></article>
+        <article><strong>Modelado</strong><p>Árbol de decisión con entropía.</p></article>
+        <article><strong>Evaluación</strong><p>Accuracy, reporte por clase y matriz de confusión.</p></article>
+        <article><strong>Despliegue</strong><p>App Streamlit, landing page y memoria técnica.</p></article>
+        <article><strong>Monitoreo</strong><p>Seguimiento de deriva y estabilidad de reglas.</p></article>
+      </div>
+    </section>
+
+    <section id="deploy" class="panel deploy">
+      <div>
+        <p class="eyebrow">Despliegue</p>
+        <h3>Una base lista para demostración</h3>
+        <p>La aplicación Streamlit ofrece navegación por dataset, EDA, modelado, métricas, predicción y CRISP-ML. La landing sirve como frente narrativo y el documento Word como evidencia formal.</p>
+      </div>
+      <a class="cta" href="../app.py">Explorar app.py</a>
+    </section>
+  </main>
+</body>
+</html>

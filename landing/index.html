@@ -51,7 +51,11 @@
           </article>
         </div>
       </div>
-      <img src="../assets/metrics_hero.png" alt="Resumen visual del proyecto Iris ID3">
+      <div class="hero-visual stat-board">
+        <article><span>Regla principal</span><strong>petalwidth <= 0.8</strong><p>Separa Setosa con pureza total.</p></article>
+        <article><span>Frontera crítica</span><strong>petallength <= 4.95</strong><p>Refina la distinción entre Versicolor y Virginica.</p></article>
+        <article><span>Conjunto de prueba</span><strong>30 muestras</strong><p>Evaluación reproducible con split 80/20.</p></article>
+      </div>
     </section>
 
     <section id="dataset" class="panel two-col">
@@ -125,13 +129,16 @@
           </tbody>
         </table>
       </div>
-      <img src="../assets/confusion_matrix.png" alt="Matriz de confusión del modelo">
+      <div class="stat-board compact">
+        <article><span>Matriz</span><strong>11 · 12 · 6</strong><p>Aciertos principales por clase real.</p></article>
+        <article><span>Error observado</span><strong>1 caso</strong><p>Versicolor clasificada como Virginica.</p></article>
+        <article><span>Interpretabilidad</span><strong>Alta</strong><p>Reglas legibles y trazables desde el árbol.</p></article>
+      </div>
     </section>
 
     <section id="crispml" class="panel">
       <p class="eyebrow">Metodología</p>
       <h3>CRISP-ML documentado de extremo a extremo</h3>
-      <img src="../assets/crisp_ml_flow.png" alt="Diagrama CRISP-ML del proyecto">
       <div class="timeline">
         <article><strong>Negocio</strong><p>Clasificar especies Iris con reglas comprensibles.</p></article>
         <article><strong>Datos</strong><p>150 flores con 4 mediciones y 3 clases balanceadas.</p></article>
